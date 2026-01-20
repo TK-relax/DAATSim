@@ -4,7 +4,7 @@
 
 [![Website](https://img.shields.io/badge/Website-daatsim.rksaha.com-blue?style=for-the-badge&logo=google-chrome)](https://daatsim.rksaha.com/)
 [![Paper](https://img.shields.io/badge/Paper-Pacific_Graphics_2025-red?style=for-the-badge&logo=adobe-acrobat-reader)](https://daatsim.rksaha.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=for-the-badge)](LICENSE)
 
 <br />
 
@@ -29,11 +29,11 @@ Visualizing the impact of varying turbulence strength ($D/r_0$).
     <tr>
       <td align="center" width="50%">
         <strong>Low Turbulence</strong><br>
-        <video src="https://daatsim.rksaha.com/videos/Video1_c_outputLowTurbulenceSimultatedVideo.mp4" width="100%" controls autoplay loop muted></video>
+        <a href="https://daatsim.rksaha.com/videos/Video1_c_outputLowTurbulenceSimultatedVideo.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
       </td>
       <td align="center" width="50%">
         <strong>High Turbulence</strong><br>
-        <video src="https://daatsim.rksaha.com/videos/Video1_d_outputLowTurbulenceSimultatedVideo.mp4" width="100%" controls autoplay loop muted></video>
+        <a href="https://daatsim.rksaha.com/videos/Video1_d_outputLowTurbulenceSimultatedVideo.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
       </td>
     </tr>
   </table>
@@ -48,11 +48,11 @@ Examples of real atmospheric turbulence captured in long-range surveillance.
     <tr>
       <td align="center" width="50%">
         <strong>Real Sample 1</strong><br>
-        <video src="https://daatsim.rksaha.com/videos/Video1_a_SimilarRealLifeVideoSample.mp4" width="100%" controls autoplay loop muted></video>
+        <a href="https://daatsim.rksaha.com/videos/Video1_a_SimilarRealLifeVideoSample.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
       </td>
       <td align="center" width="50%">
         <strong>Real Sample 2</strong><br>
-        <video src="https://daatsim.rksaha.com/videos/Video2_a_SimilarRealLifeVideoSample.mp4" width="100%" controls autoplay loop muted></video>
+        <a href="https://daatsim.rksaha.com/videos/Video2_a_SimilarRealLifeVideoSample.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
       </td>
     </tr>
   </table>
@@ -63,7 +63,7 @@ Examples of real atmospheric turbulence captured in long-range surveillance.
 Standard simulations apply uniform blur. **DAATSim** uses depth maps to correctly apply stronger degradation to distant objects while preserving foreground details.
 
 <div align="center">
-  <video src="https://daatsim.rksaha.com/videos/VaryingTurbulence/NoDepthVideoLeftVsOurDepthAwareSimulatorRight.mp4" width="100%" controls autoplay loop muted></video>
+  <a href="https://daatsim.rksaha.com/videos/VaryingTurbulence/NoDepthVideoLeftVsOurDepthAwareSimulatorRight.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
   <p><em>Left: Uniform Blur (Unrealistic) | Right: Depth-Aware (Ours)</em></p>
 </div>
 
