@@ -1,60 +1,180 @@
-# DAATSim: Depth-Aware Atmospheric Turbulence Simulation for Fast Image Rendering
+# 🌪️ DAATSim: Depth-Aware Atmospheric Turbulence Simulation
 
-This project simulates atmospheric turbulence effects on images, featuring spatially varying blur, depth-dependent intensity, and temporal consistency for video sequences.
+<div align="center">
 
-## Core Features
+[![Website](https://img.shields.io/badge/Website-daatsim.rksaha.com-blue?style=for-the-badge&logo=google-chrome)](https://daatsim.rksaha.com/)
+[![Paper](https://img.shields.io/badge/Paper-Pacific_Graphics_2025-red?style=for-the-badge&logo=adobe-acrobat-reader)](https://daatsim.rksaha.com/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-*   **Spatially Varying Blur:** Simulates different blur across the image using Zernike polynomials in a patch-based manner.
-*   **Depth-Aware Effects:** Uses depth maps (via `MetDepthFusion.py`) to vary turbulence strength.
-*   **Temporal Coherence:** Employs an AR(1) model for smooth evolution of turbulence in videos.
-*   **Configurable Turbulence:** Supports Kolmogorov and Von Karman turbulence models.
-*   **GPU Accelerated:** Uses PyTorch.
+<br />
 
-## Setup
+**🏆 Published in Pacific Graphics 2025**
 
-1.  **Prerequisites:**
-    *   Python 3.10+
-    *   CUDA-enabled GPU (highly recommended for performance).
+**Fast, physically-grounded atmospheric turbulence simulation for image rendering.**  
+*Simulate spatially varying blur, depth-dependent intensity, and temporal consistency.*
 
-2.  **Create Virtual Environment (Recommended):**
-    ```bash
-    python -m venv venv_turbsim
-    source venv_turbsim/bin/activate  # Linux/macOS
-    # venv_turbsim\Scripts\activate    # Windows
-    ```
+[**Explore the Website »**](https://daatsim.rksaha.com/)
 
-3.  **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+</div>
 
-4.  **`MetDepthFusion` Setup:**
-    *   `MetDepthFusion` requires pre-trained models (MiDaS, Metric3D-V2). These are typically downloaded automatically to a cache directory (e.g., `~/.cache/torch/hub/`) on first run if `MetDepthFusion.py` is set up for it.
+---
 
-5.  **Input Image:**
-    *   Place your desired input image (e.g., `Scene1.png`) inside `inputImages/`. The path can be configured in `config.py`.
+## 🎥 Visual Results
 
-6.  **Configuration (`config.py`):**
-    This file controls all simulation aspects. Key parameters to adjust:
+### ⚡ Turbulence Strength Comparison
+Visualizing the impact of varying turbulence strength ($D/r_0$).
 
-    *   `BASE_OUTPUT_DIR`: Directory for all outputs. Default: `output_simulations`.
-    *   `SIZE_D_PARAM`: Simulation image resolution (e.g., `512`).
-    *   `R0_VALUES_TO_TEST_PARAM`: List of Fried parameter (r0) values in meters (e.g., `[0.1, 0.05, 0.02]`). Lower values mean stronger turbulence.
-    *   `L0_PARAM`, `l0_PARAM`: Outer and inner turbulence scales (meters) for Von Karman. For Kolmogorov, set `L0_PARAM = float('inf')` and `l0_PARAM = 0.0`.
-    *   `ALPHA_BLUR_PARAM`, `ALPHA_TILT_PARAM`: Temporal smoothing factors (0.0 to 1.0). Higher values result in slower, smoother changes.
-    *   `USE_CORRELATED_COEFFS_PARAM`: `True` to use Noll's covariance for Zernike coefficients (more physical), `False` for independent coefficients.
-    *   `USE_DEPTH_PARAM`: `True` to enable depth-dependent turbulence effects.
-    *   `NUM_IMAGES_TEST_PARAM`: Number of frames for the output video.
-    *   `INPUT_IMAGE_PATH_PARAM`: Path to your input image relative to the project root.
-    *   `SAVE_VIDEO_PARAM`: `True` to save the output video.
-    *   `SHOW_SAMPLE_PLOT_PARAM`: `True` to display a Matplotlib plot of the last processed frame (requires a display environment).
-    *   `NN_BASE_PARAM`: Base resolution for initial PSF generation (default: `48`).
-    *   `MIN_BLUR_REL_STRENGTH_PARAM`, `MAX_BLUR_REL_STRENGTH_PARAM`: Define the range of blur strength relative to the current D/r0, used for depth-based blending.
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <strong>Low Turbulence</strong><br>
+        <video src="https://daatsim.rksaha.com/videos/Video1_c_outputLowTurbulenceSimultatedVideo.mp4" width="100%" controls autoplay loop muted></video>
+      </td>
+      <td align="center" width="50%">
+        <strong>High Turbulence</strong><br>
+        <video src="https://daatsim.rksaha.com/videos/Video1_d_outputLowTurbulenceSimultatedVideo.mp4" width="100%" controls autoplay loop muted></video>
+      </td>
+    </tr>
+  </table>
+  <p><em>Comparison of simulated turbulence effects on a real-world scene.</em></p>
+</div>
 
-## Running the Simulation
+### 🌍 Real-World Turbulence
+Examples of real atmospheric turbulence captured in long-range surveillance.
 
-Navigate to the project directory in your terminal (where `main.py` is located) and run:
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <strong>Real Sample 1</strong><br>
+        <video src="https://daatsim.rksaha.com/videos/Video1_a_SimilarRealLifeVideoSample.mp4" width="100%" controls autoplay loop muted></video>
+      </td>
+      <td align="center" width="50%">
+        <strong>Real Sample 2</strong><br>
+        <video src="https://daatsim.rksaha.com/videos/Video2_a_SimilarRealLifeVideoSample.mp4" width="100%" controls autoplay loop muted></video>
+      </td>
+    </tr>
+  </table>
+  <p><em>Notice the geometric distortion and spatially varying blur in real-world footage.</em></p>
+</div>
+
+### 🌊 Depth-Aware vs. Standard Simulation
+Standard simulations apply uniform blur. **DAATSim** uses depth maps to correctly apply stronger degradation to distant objects while preserving foreground details.
+
+<div align="center">
+  <video src="https://daatsim.rksaha.com/videos/VaryingTurbulence/NoDepthVideoLeftVsOurDepthAwareSimulatorRight.mp4" width="100%" controls autoplay loop muted></video>
+  <p><em>Left: Uniform Blur (Unrealistic) | Right: Depth-Aware (Ours)</em></p>
+</div>
+
+---
+
+## 🧠 Methodology
+
+A hybrid pipeline combining deep learning depth estimation with physical wavefront simulation.
+
+<div align="center">
+  <img src="https://daatsim.rksaha.com/images/Figures/MermaidPipeline.png" alt="DAATSim Pipeline" width="100%">
+</div>
+
+1.  **Depth Estimation:** Fusing relative depth (Depth Anything v2) with metric depth (Metric3D).
+2.  **Tilt Simulation:** Geometric distortion using time-varying phase screens.
+3.  **Blur & Composition:** Spatially-varying blur using Zernike-based PSFs.
+
+---
+
+## 🛠️ Setup & Installation
+
+### 1. Prerequisites
+- **Python 3.10+**
+- **CUDA-enabled GPU** (Highly recommended for performance)
+
+### 2. Installation
+Create a virtual environment and install dependencies:
+
+```bash
+# Create virtual environment
+python -m venv venv_turbsim
+
+# Activate environment
+ # venv_turbsim\Scripts\activate   # Windows
+
+# Install requirements
+pip install -r requirements.txt
+```
+
+### 3. Depth Model Setup
+The system uses `MetDepthFusion` for depth estimation. Pre-trained models (MiDaS, Metric3D-V2) will be downloaded automatically to your cache directory on the first run.
+
+---
+
+## 🚀 How to Run
+
+1.  **Prepare Input:** Place your input image (e.g., `Scene1.png`) inside the `inputImages/` directory.
+2.  **Configure:** Adjust simulation parameters in `config.py`.
+3.  **Run:** Execute the main script:
 
 ```bash
 python main.py
 ```
+
+---
+
+## ⚙️ Configuration & Tuning (`config.py`)
+
+This file controls all aspects of the simulation. Here are the key parameters to tune:
+
+### 🎛️ Main Parameters
+
+| Parameter | Description | Recommended Value |
+| :--- | :--- | :--- |
+| `INPUT_IMAGE_PATH_PARAM` | Path to your input image. | `'inputImages/Scene1.png'` |
+| `SIZE_D_PARAM` | Simulation resolution (square). | `512` |
+| `R0_VALUES_TO_TEST_PARAM` | **Fried Parameter ($r_0$)**: Controls turbulence strength. Lower = Stronger. | `[0.1, 0.05, 0.02]` |
+| `NUM_IMAGES_TEST_PARAM` | Number of frames to generate for video. | `30` - `100` |
+
+### 🌊 Turbulence Physics
+
+| Parameter | Description |
+| :--- | :--- |
+| `L0_PARAM` | **Outer Scale ($L_0$)**: Largest eddy size (Von Karman). Set to `float('inf')` for Kolmogorov. |
+| `l0_PARAM` | **Inner Scale ($l_0$)**: Smallest eddy size. Usually `0.0`. |
+| `USE_CORRELATED_COEFFS_PARAM` | `True` for physically accurate Noll covariance (slower). `False` for independent coeffs. |
+
+### ⏱️ Temporal Dynamics
+
+| Parameter | Description | Effect |
+| :--- | :--- | :--- |
+| `ALPHA_BLUR_PARAM` | Temporal smoothing for blur (0.0 - 1.0). | Higher = Slower, smoother changes. |
+| `ALPHA_TILT_PARAM` | Temporal smoothing for tilt/distortion. | Higher = Slower, smoother changes. |
+
+### 👁️ Depth & Visuals
+
+| Parameter | Description |
+| :--- | :--- |
+| `USE_DEPTH_PARAM` | `True` to enable depth-dependent effects (stronger blur on distant objects). |
+| `SAVE_VIDEO_PARAM` | `True` to compile frames into an `.mp4` video. |
+| `SHOW_SAMPLE_PLOT_PARAM` | `True` to show a plot after processing (requires display). |
+
+---
+
+## 📜 Citation
+
+If you use this code in your research, please cite our paper:
+
+```bibtex
+@inproceedings{saha2025daatsim,
+  title={DAATSim: Depth-Aware Atmospheric Turbulence Simulation for Fast Image Rendering},
+  author={Saha, Ripon Kumar and Zhang, Yufan and Ye, Jinwei and Jayasuriya, Suren},
+  booktitle={Computer Graphics Forum},
+  pages={e70241},
+  year={2025},
+  organization={Wiley Online Library}
+}
+```
+
+---
+
+<div align="center">
+  <p>© 2025 Arizona State University & George Mason University. All rights reserved.</p>
+</div>
