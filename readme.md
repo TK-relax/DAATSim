@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Website](https://img.shields.io/badge/Website-daatsim.rksaha.com-blue?style=for-the-badge&logo=google-chrome)](https://daatsim.rksaha.com/)
-[![Paper](https://img.shields.io/badge/Paper-Pacific_Graphics_2025-red?style=for-the-badge&logo=adobe-acrobat-reader)](https://daatsim.rksaha.com/)
+[![Paper](https://img.shields.io/badge/Paper-Pacific_Graphics_2025-red?style=for-the-badge&logo=adobe-acrobat-reader)](https://onlinelibrary.wiley.com/doi/abs/10.1111/cgf.70241)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=for-the-badge)](LICENSE)
 
 <br />
