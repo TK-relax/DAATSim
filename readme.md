@@ -21,50 +21,41 @@
 
 ## 🎥 Visual Results
 
-### ⚡ Turbulence Strength Comparison
-Visualizing the impact of varying turbulence strength ($D/r_0$).
+### ⚡ Simulated vs Real-World Turbulence (2x2 Comparison)
+DAATSim simulations (top: low/high turbulence at $D/r_0$) closely match real-world long-range turbulence references (bottom), including depth-dependent distortion and blur.
 
 <div align="center">
   <table>
     <tr>
       <td align="center" width="50%">
-        <strong>Low Turbulence</strong><br>
-        <a href="https://daatsim.rksaha.com/videos/Video1_c_outputLowTurbulenceSimultatedVideo.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
+        <strong>Low Turbulence (Simulated with DAATSim)</strong><br>
+        <a href="https://daatsim.rksaha.com/videos/Video1_c_outputLowTurbulenceSimultatedVideo.mp4"><img src="readme_assets/visual_results/Video1_c_first_frame.jpg" alt="Low Turbulence - First Frame" width="100%"></a>
       </td>
       <td align="center" width="50%">
-        <strong>High Turbulence</strong><br>
-        <a href="https://daatsim.rksaha.com/videos/Video1_d_outputLowTurbulenceSimultatedVideo.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
+        <strong>High Turbulence (Simulated with DAATSim)</strong><br>
+        <a href="https://daatsim.rksaha.com/videos/Video1_d_outputLowTurbulenceSimultatedVideo.mp4"><img src="readme_assets/visual_results/Video1_d_first_frame.jpg" alt="High Turbulence - First Frame" width="100%"></a>
       </td>
     </tr>
-  </table>
-  <p><em>Comparison of simulated turbulence effects on a real-world scene.</em></p>
-</div>
-
-### 🌍 Real-World Turbulence
-Examples of real atmospheric turbulence captured in long-range surveillance.
-
-<div align="center">
-  <table>
     <tr>
       <td align="center" width="50%">
-        <strong>Real Sample 1</strong><br>
-        <a href="https://daatsim.rksaha.com/videos/Video1_a_SimilarRealLifeVideoSample.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
+        <strong>Real-World Turbulence in Long Range</strong><br>
+        <a href="https://daatsim.rksaha.com/videos/Video1_a_SimilarRealLifeVideoSample.mp4"><img src="readme_assets/visual_results/Video1_a_first_frame.jpg" alt="Real Sample 1 - First Frame" width="100%"></a>
       </td>
       <td align="center" width="50%">
-        <strong>Real Sample 2</strong><br>
-        <a href="https://daatsim.rksaha.com/videos/Video2_a_SimilarRealLifeVideoSample.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
+        <strong>Real-World Video in Long Range</strong><br>
+        <a href="https://daatsim.rksaha.com/videos/Video2_a_SimilarRealLifeVideoSample.mp4"><img src="readme_assets/visual_results/Video2_a_first_frame.jpg" alt="Real Sample 2 - First Frame" width="100%"></a>
       </td>
     </tr>
   </table>
-  <p><em>Notice the geometric distortion and spatially varying blur in real-world footage.</em></p>
+  <p><em>Our DAATSim simulated videos are visually very similar to these real-world long-range turbulence videos, especially in depth-dependent degradation patterns. For more video comparisons, visit our <a href="https://daatsim.rksaha.com/">website</a>.</em></p>
 </div>
 
 ### 🌊 Depth-Aware vs. Standard Simulation
-Standard simulations apply uniform blur. **DAATSim** uses depth maps to correctly apply stronger degradation to distant objects while preserving foreground details.
+Both outputs are DAATSim-generated. Standard simulation applies uniform blur, while **DAATSim depth-aware mode** applies stronger degradation to distant objects and preserves foreground details.
 
 <div align="center">
-  <a href="https://daatsim.rksaha.com/videos/VaryingTurbulence/NoDepthVideoLeftVsOurDepthAwareSimulatorRight.mp4"><img src="https://img.shields.io/badge/Watch_Video-Play-blue?style=for-the-badge&logo=youtube" alt="Watch Video"></a>
-  <p><em>Left: Uniform Blur (Unrealistic) | Right: Depth-Aware (Ours)</em></p>
+  <a href="https://daatsim.rksaha.com/videos/VaryingTurbulence/NoDepthVideoLeftVsOurDepthAwareSimulatorRight.mp4"><img src="readme_assets/visual_results/NoDepthVsDepth_first_frame.jpg" alt="Depth-Aware vs Standard - First Frame" width="85%"></a>
+  <p><em>Left: DAATSim uniform mode (no depth) | Right: DAATSim depth-aware mode</em></p>
 </div>
 
 ---
@@ -190,5 +181,5 @@ If you use this code in your research, please cite our paper:
 ---
 
 <div align="center">
-  <p>© 2025 Arizona State University & George Mason University. All rights reserved.</p>
+  <p>© 2025 Arizona State University & George Mason University. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
 </div>
