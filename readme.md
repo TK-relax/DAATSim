@@ -105,13 +105,27 @@ pip install -r requirements.txt
 
 ### 3. Depth Model Setup
 The system uses `MetDepthFusion` for depth estimation. Pre-trained models (MiDaS, Metric3D-V2) will be downloaded automatically to your cache directory on the first run.
+If `USE_DEPTH_PARAM=False`, depth estimation is skipped and these models are not initialized.
 
 ---
 
 ## 🚀 How to Run
 
 1.  **Prepare Input:** Place your input image (e.g., `Scene1.png`) inside the `inputImages/` directory.
-2.  **Configure:** Adjust simulation parameters in `config.py`.
+2.  **Choose Mode in `config.py`:**
+
+### A) Depth-Aware Inference (default)
+
+```python
+USE_DEPTH_PARAM = True
+```
+
+### B) Inference Without Depth Map (uniform mode)
+
+```python
+USE_DEPTH_PARAM = False
+```
+
 3.  **Run:** Execute the main script:
 
 ```bash

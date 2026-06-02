@@ -5,6 +5,7 @@ from transformers import pipeline
 import matplotlib.pyplot as plt
 from skimage.exposure import match_histograms
 import os
+import warnings
 
 class DepthFusionPipeline:
     def __init__(self, device=None):
@@ -22,11 +23,17 @@ class DepthFusionPipeline:
                                       model="depth-anything/Depth-Anything-V2-Small-hf", 
                                       device=self.device)
 
+        self.model_metric3d = None
+        self.metric3d_available = False
         print("Loading Metric3D model...")
-        self.model_metric3d = torch.hub.load('yvanyin/metric3d', 
-                                             'metric3d_vit_small', 
-                                             pretrain=True).to(self.device)
-        self.model_metric3d.eval()
+        try:
+            self.model_metric3d = torch.hub.load('yvanyin/metric3d', 
+                                                 'metric3d_vit_small', 
+                                                 pretrain=True).to(self.device)
+            self.model_metric3d.eval()
+            self.metric3d_available = True
+        except Exception as exc:
+            warnings.warn(f"Metric3D could not be loaded. Falling back to Depth Anything only. Reason: {exc}")
 
     def convert_and_normalize_rgb(self, image):
         """Normalize RGB image for Metric3D input."""
@@ -51,6 +58,9 @@ class DepthFusionPipeline:
 
     def get_metric3d_depth(self, img_pil, target_size):
         """Get depth map from Metric3D."""
+        if not self.metric3d_available:
+            return None
+
         rgb_input = self.convert_and_normalize_rgb(img_pil)
 
         with torch.no_grad():
@@ -64,6 +74,10 @@ class DepthFusionPipeline:
 
     def fuse_depths(self, depth_da_norm, depth_metric_resized, blend_ratio=0.03):
         """Fuse depth maps using soft histogram matching."""
+        if depth_metric_resized is None:
+            depth_da_float = depth_da_norm.astype(np.float32)
+            return depth_da_float, depth_da_float
+
         # Normalize Metric3D for histogram matching
         metric_min, metric_max = depth_metric_resized.min(), depth_metric_resized.max()
         depth_metric_norm = (depth_metric_resized - metric_min) / (metric_max - metric_min)

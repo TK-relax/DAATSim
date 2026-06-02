@@ -507,9 +507,15 @@ try:
 except IOError as e:
     print(f"Error initializing CSV log file: {e}")
 
-print("Initializing Depth Fusion Pipeline...")
-depth_fusion = DepthFusionPipeline(device=device) # Uses global device
-print("Depth Fusion Pipeline Initialized.")
+depth_map_required_main = bool(config.USE_DEPTH_PARAM)
+
+if depth_map_required_main:
+    print("Initializing Depth Fusion Pipeline...")
+    depth_fusion = DepthFusionPipeline(device=device) # Uses global device
+    print("Depth Fusion Pipeline Initialized.")
+else:
+    depth_fusion = None
+    print("Running without depth map (uniform mode).")
 
 # --- Parameters from config file ---
 size_d_main = config.SIZE_D_PARAM # Renamed suffix to _main
@@ -527,7 +533,7 @@ tilt_scale_factor_main = config.TILT_SCALE_FACTOR_PARAM
 NN_base_main = config.NN_BASE_PARAM # Used this name for global access
 min_blur_relStrength_main = config.MIN_BLUR_REL_STRENGTH_PARAM
 max_blur_relStrength_main = config.MAX_BLUR_REL_STRENGTH_PARAM
-useDepth_main = config.USE_DEPTH_PARAM
+useDepth_main = depth_map_required_main
 use_correlated_coeffs_main = config.USE_CORRELATED_COEFFS_PARAM
 alpha_blur_main = config.ALPHA_BLUR_PARAM
 alpha_tilt_main = config.ALPHA_TILT_PARAM
@@ -603,12 +609,16 @@ for current_size_d in [size_d_main]:
                 continue # Skip this r0_value_loop iteration
             rgb_image_pil = Image.open(input_image_path_main).convert("RGB").resize(img_size_tuple_main)
 
-            print("Estimating depth map using DepthFusionPipeline...")
-            fused_depth_map_metric = depth_fusion.process_pil_image(rgb_image_pil, target_size=img_size_tuple_main, save=False)
-            depth_tensor_metric = torch.tensor(fused_depth_map_metric, dtype=torch.float32).to(device)
-            print(f"Depth map (metric) range: {depth_tensor_metric.min().item():.2f} - {depth_tensor_metric.max().item():.2f}")
-            depth_map_normalized_main = depth_tensor_metric / (depth_tensor_metric.max() + 1e-9) # Renamed
-            print("Depth map processed.")
+            if depth_map_required_main:
+                print("Estimating depth map using DepthFusionPipeline...")
+                fused_depth_map_metric = depth_fusion.process_pil_image(rgb_image_pil, target_size=img_size_tuple_main, save=False)
+                depth_tensor_metric = torch.tensor(fused_depth_map_metric, dtype=torch.float32).to(device)
+                print(f"Depth map (metric) range: {depth_tensor_metric.min().item():.2f} - {depth_tensor_metric.max().item():.2f}")
+                depth_map_normalized_main = depth_tensor_metric / (depth_tensor_metric.max() + 1e-9) # Renamed
+                print("Depth map processed.")
+            else:
+                depth_map_normalized_main = torch.ones((img_size_tuple_main[1], img_size_tuple_main[0]), dtype=torch.float32, device=device)
+                print("Depth map skipped. Using uniform depth map.")
 
             image_array_main = np.array(rgb_image_pil).transpose(2, 0, 1) / 255.0 # Renamed
             image_tensor_gpu_main = torch.tensor(image_array_main, dtype=torch.float32).to(device) # Renamed
@@ -624,13 +634,13 @@ for current_size_d in [size_d_main]:
                 fourcc_codec_main = cv2.VideoWriter_fourcc(*'mp4v') # Renamed
                 out_video_writer_main = cv2.VideoWriter(videoPath_main, fourcc_codec_main, video_fps_main, img_size_tuple_main) # Renamed
                 print(f"Saving video to {videoPath_main} at {video_fps_main} fps...")
-
                 frame_times_tilt_blur = []
                 frame_times_tilt_blur_prep = []
                 loop_start_time = time.time()
                 with torch.no_grad():
                     for i_frame in range(num_images_test_main):
-                        torch.cuda.synchronize()
+                        if device.type == "cuda":
+                            torch.cuda.synchronize()
                         frame_start_time = time.time()
 
                         if i_frame > 0:
@@ -689,7 +699,8 @@ for current_size_d in [size_d_main]:
                                                         wavelength_arg=wavelength_main,
                                                         useDepth_arg=useDepth_main,
                                                         L_prop_arg=L_prop_main)
-                        torch.cuda.synchronize()
+                        if device.type == "cuda":
+                            torch.cuda.synchronize()
                         tilt_blur_end_time = time.time()
                         frame_times_tilt_blur.append(tilt_blur_end_time - tilt_blur_start_time)
 
@@ -703,7 +714,8 @@ for current_size_d in [size_d_main]:
                         if blurred_and_tilted_image_gpu.dim() == 3:
                             processed_frame_np = cv2.cvtColor(processed_frame_np, cv2.COLOR_RGB2BGR)
 
-                        torch.cuda.synchronize()
+                        if device.type == "cuda":
+                            torch.cuda.synchronize()
                         frame_end_time = time.time()
                         frame_times_tilt_blur_prep.append(frame_end_time - frame_start_time)
                         out_video_writer_main.write(processed_frame_np)
