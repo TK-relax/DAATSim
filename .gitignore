@@ -4,3 +4,7 @@ __pycache__/
 *.csv
 benchmark_output/
 output_simulations/
+test_images/
+test_output_dr20/
+tsinghua_data/
+tsinghua_output_dr20/
